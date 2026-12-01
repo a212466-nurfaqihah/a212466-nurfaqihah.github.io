@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure Programming student e-Portfolio">
+  <title>Secure Programming | e-Portfolio</title>
+  <style>
+    :root {
+      --navy: #14213d;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --paper: #f5f7fb;
+      --white: #ffffff;
+      --line: #e2e8f0;
+      --soft-blue: #eff6ff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, .07);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink); background: var(--paper); line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    .container { width: min(1100px, calc(100% - 36px)); margin: auto; }
+    header {
+      color: white; background: linear-gradient(130deg, #14213d, #1d4ed8);
+      padding: 78px 0 68px;
+    }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px; font-size: .82rem; letter-spacing: .04em;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; margin: 18px 0 12px; }
+    header p { max-width: 680px; color: #dbeafe; font-size: 1.08rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 25px; color: #eff6ff; }
+    nav {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 18px; }
+    .brand { color: var(--navy); font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 5px; }
+    .nav-links a {
+      text-decoration: none; color: #475569; padding: 9px 11px; border-radius: 9px;
+      font-size: .92rem; font-weight: 600;
+    }
+    .nav-links a:hover { background: var(--soft-blue); color: var(--blue-dark); }
+    main { padding: 34px 0 70px; }
+    section { margin: 0 0 54px; }
+    .section-heading { margin-bottom: 20px; }
+    .section-heading h2 { color: var(--navy); font-size: clamp(1.65rem, 3vw, 2.2rem); margin: 0 0 5px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .info-box { background: var(--soft-blue); padding: 16px; border-radius: 13px; }
+    .info-box small { display: block; color: var(--muted); margin-bottom: 4px; }
+    .info-box strong { color: var(--navy); overflow-wrap: anywhere; }
+    h3 { color: var(--navy); margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .placeholder {
+      color: #92400e; background: #fffbeb; border: 1px dashed #f59e0b;
+      border-radius: 8px; padding: 2px 7px; overflow-wrap: anywhere;
+    }
+    .video {
+      width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px;
+      background: #e2e8f0; margin: 12px 0;
+    }
+    .video-placeholder {
+      display: grid; place-items: center; text-align: center; aspect-ratio: 16 / 9;
+      border-radius: 12px; background: #eef2f7; color: #64748b; padding: 20px; margin: 12px 0;
+    }
+    .button {
+      display: inline-block; background: var(--blue); color: white; text-decoration: none;
+      border-radius: 10px; padding: 10px 15px; font-weight: 700; margin-top: 8px;
+    }
+    .button:hover { background: var(--blue-dark); }
+    .tag {
+      display: inline-block; background: #dbeafe; color: #1e40af;
+      border-radius: 999px; padding: 4px 10px; font-size: .8rem; font-weight: 700;
+    }
+    .member-list { padding-left: 22px; margin-bottom: 0; }
+    .member-list li { margin: 10px 0; }
+    .case-card { border-left: 4px solid var(--blue); }
+    .case-card p { margin: 8px 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill {
+      padding: 8px 12px; background: white; border: 1px solid var(--line);
+      border-radius: 999px; color: #334155; font-size: .92rem;
+    }
+    footer { background: var(--navy); color: #e2e8f0; padding: 28px 0; text-align: center; }
+    footer p { margin: 4px 0; }
+    @media (max-width: 760px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .nav-links { gap: 2px; }
+      .nav-links a { padding: 7px 8px; font-size: .85rem; }
+      .grid, .info-grid { grid-template-columns: 1fr; }
+      header { padding: 58px 0 50px; }
+      .card { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <div class="container">
+      <span class="eyebrow">TTTN3133 · SECURE PROGRAMMING</span>
+      <h1>My e-Portfolio</h1>
+      <p>A collection of my Secure Programming coursework, project work, vulnerability fixes and learning reflections.</p>
+      <div class="hero-meta">
+        <span><strong>Student:</strong> Nur Faqihah Binti Muhamad Faisal</span>
+        <span><strong>Matric:</strong> A212466</span>
+        <span><strong>Programme:</strong> <span class="placeholder">Add your programme</span></span>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">SECURE PROGRAMMING</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#labs">Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="about">
+      <div class="section-heading">
+        <h2>About This Portfolio</h2>
+        <p>Student and group information</p>
+      </div>
+      <div class="card">
+        <div class="info-grid">
+          <div class="info-box"><small>Student name</small><strong>Nur Faqihah Binti Muhamad Faisal</strong></div>
+          <div class="info-box"><small>Matric number</small><strong>A212466</strong></div>
+          <div class="info-box"><small>Instructor</small><strong class="placeholder">Add instructor's name</strong></div>
+        </div>
+        <h3 style="margin-top:22px">Group Members</h3>
+        <ol class="member-list">
+          <li><strong>Nur Faqihah Binti Muhamad Faisal</strong> · A212466 · <span class="placeholder">Role and contribution</span></li>
+          <li><span class="placeholder">Member 2 name · matric number · role · contribution</span></li>
+          <li><span class="placeholder">Member 3 name · matric number · role · contribution</span></li>
+          <li><span class="placeholder">Member 4 name · matric number · role · contribution</span></li>
+          <li><span class="placeholder">Add member 5 or 6 if applicable</span></li>
+        </ol>
+        <h3 style="margin-top:22px">Project Scenario</h3>
+        <p><span class="placeholder">Write 2–3 sentences introducing your group's scenario, the system or application being examined, and the security objectives.</span></p>
+      </div>
+    </section>
+
+    <section id="labs">
+      <div class="section-heading">
+        <h2>Labs & Practical Work</h2>
+        <p>Document your lab activities, demonstrations and what you learned.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Lab activity</span>
+          <h3 style="margin-top:12px"> <span class="placeholder">Lab title / number</span></h3>
+          <p class="muted"><span class="placeholder">Add a short description of the lab task and its objective.</span></p>
+          <div class="video-placeholder">YouTube video will appear here<br><small>Replace with your Unlisted YouTube video link</small></div>
+          <h3>Reflection</h3>
+          <p><span class="placeholder">Write 2–3 sentences about what you learned, what you implemented and any challenge you faced.</span></p>
+        </article>
+        <article class="card">
+          <span class="tag">Lab activity</span>
+          <h3 style="margin-top:12px"><span class="placeholder">Lab title / number</span></h3>
+          <p class="muted"><span class="placeholder">Add a short description of the lab task and its objective.</span></p>
+          <div class="video-placeholder">YouTube video will appear here<br><small>Replace with your Unlisted YouTube video link</small></div>
+          <h3>Reflection</h3>
+          <p><span class="placeholder">Write 2–3 sentences about what you learned, what you implemented and any challenge you faced.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-heading">
+        <h2>Projects</h2>
+        <p>Project details, vulnerability demonstrations and secure solutions.</p>
+      </div>
+      <article class="card" style="margin-bottom:18px">
+        <span class="tag">Project 1</span>
+        <h3 style="margin-top:12px"><span class="placeholder">Project 1 name</span></h3>
+        <p><strong>Problem statement:</strong> <span class="placeholder">Describe the security problem in 1–2 sentences.</span></p>
+        <p><strong>Scenario / overview:</strong> <span class="placeholder">Add a short overview of the project.</span></p>
+        <div class="video-placeholder">Project demonstration video<br><small>Replace with your Unlisted YouTube video</small></div>
+        <a class="button" href="#" aria-label="Add Project 1 GitHub repository link">View on GitHub — add repository URL</a>
+        <h3 style="margin-top:22px">Project Reflection</h3>
+        <p><span class="placeholder">Write 2–3 sentences about the project, your contribution and what you learned.</span></p>
+      </article>
+
+      <article class="card" style="margin-bottom:18px">
+        <span class="tag">Project 2</span>
+        <h3 style="margin-top:12px"><span class="placeholder">Project 2 name / application name</span></h3>
+        <p><strong>Problem statement:</strong> <span class="placeholder">Describe the problem addressed by Project 2 in 1–2 sentences.</span></p>
+        <p><strong>Scenario / overview:</strong> <span class="placeholder">Add a short overview of the application and its purpose.</span></p>
+        <div class="video-placeholder">Project demonstration video<br><small>Replace with your Unlisted YouTube video</small></div>
+        <a class="button" href="#" aria-label="Add Project 2 GitHub repository link">View on GitHub — add repository URL</a>
+        <h3 style="margin-top:22px">Project Reflection</h3>
+        <p><span class="placeholder">Write 2–3 sentences about the project, your contribution and what you learned.</span></p>
+      </article>
+
+      <h3 style="margin:24px 0 14px">Vulnerability Fixes</h3>
+      <div class="grid">
+        <article class="card case-card">
+          <span class="tag">Fix 1</span><h3 style="margin-top:10px">Case 1 — Login Test</h3>
+          <p><strong>Vulnerability:</strong> <span class="placeholder">Describe the vulnerability.</span></p>
+          <p><strong>Secure fix:</strong> <span class="placeholder">Explain how it was fixed.</span></p>
+          <p><strong>Source code:</strong> <a href="#" >Add GitHub source code link</a></p>
+          <p><strong>Live test:</strong> <a href="#">Add live test link</a></p>
+          <div class="video-placeholder">Fix 1 video demo — add YouTube link</div>
+          <p><strong>Reflection:</strong> <span class="placeholder">Write 2–3 sentences.</span></p>
+        </article>
+        <article class="card case-card">
+          <span class="tag">Fix 2</span><h3 style="margin-top:10px">Case 2 — Data 1</h3>
+          <p><strong>Vulnerability:</strong> <span class="placeholder">Describe the vulnerability.</span></p>
+          <p><strong>Secure fix:</strong> <span class="placeholder">Explain how it was fixed.</span></p>
+          <p><strong>Source code:</strong> <a href="#">Add GitHub source code link</a></p>
+          <p><strong>Live test:</strong> <a href="#">Add live test link</a></p>
+          <div class="video-placeholder">Fix 2 video demo — add YouTube link</div>
+          <p><strong>Reflection:</strong> <span class="placeholder">Write 2–3 sentences.</span></p>
+        </article>
+        <article class="card case-card">
+          <span class="tag">Fix 3</span><h3 style="margin-top:10px">Case 3 — Data 2</h3>
+          <p><strong>Vulnerability:</strong> <span class="placeholder">Describe the vulnerability.</span></p>
+          <p><strong>Secure fix:</strong> <span class="placeholder">Explain how it was fixed.</span></p>
+          <p><strong>Source code:</strong> <a href="#">Add GitHub source code link</a></p>
+          <p><strong>Live test:</strong> <a href="#">Add live test link</a></p>
+          <div class="video-placeholder">Fix 3 video demo — add YouTube link</div>
+          <p><strong>Reflection:</strong> <span class="placeholder">Write 2–3 sentences.</span></p>
+        </article>
+        <article class="card case-card">
+          <span class="tag">Fix 4</span><h3 style="margin-top:10px">Case 4 — SQL Injection</h3>
+          <p><strong>Vulnerability:</strong> <span class="placeholder">Describe the vulnerability.</span></p>
+          <p><strong>Secure fix:</strong> <span class="placeholder">Explain how it was fixed.</span></p>
+          <p><strong>Source code:</strong> <a href="#">Add GitHub source code link</a></p>
+          <p><strong>Live test:</strong> <a href="#">Add live test link</a></p>
+          <div class="video-placeholder">Fix 4 video demo — add YouTube link</div>
+          <p><strong>Reflection:</strong> <span class="placeholder">Write 2–3 sentences.</span></p>
+        </article>
+        <article class="card case-card">
+          <span class="tag">Fix 5</span><h3 style="margin-top:10px">Case 5 — Placeholder 1</h3>
+          <p><strong>Vulnerability:</strong> <span class="placeholder">Replace with the actual case title and vulnerability.</span></p>
+          <p><strong>Secure fix:</strong> <span class="placeholder">Explain how it was fixed.</span></p>
+          <p><strong>Source code:</strong> <a href="#">Add GitHub source code link</a></p>
+          <p><strong>Live test:</strong> <a href="#">Add live test link</a></p>
+          <div class="video-placeholder">Fix 5 video demo — add YouTube link</div>
+          <p><strong>Reflection:</strong> <span class="placeholder">Write 2–3 sentences.</span></p>
+        </article>
+        <article class="card case-card">
+          <span class="tag">Fix 6</span><h3 style="margin-top:10px">Case 6 — Placeholder 2</h3>
+          <p><strong>Vulnerability:</strong> <span class="placeholder">Replace with the actual case title and vulnerability.</span></p>
+          <p><strong>Secure fix:</strong> <span class="placeholder">Explain how it was fixed.</span></p>
+          <p><strong>Source code:</strong> <a href="#">Add GitHub source code link</a></p>
+          <p><strong>Live test:</strong> <a href="#">Add live test link</a></p>
+          <div class="video-placeholder">Fix 6 video demo — add YouTube link</div>
+          <p><strong>Reflection:</strong> <span class="placeholder">Write 2–3 sentences.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <div class="section-heading">
+        <h2>Reflection & Learning Journey</h2>
+        <p>My overall learning experience in Secure Programming</p>
+      </div>
+      <div class="card">
+        <p><span class="placeholder">Write your 3–4 sentence reflection. Mention what you learned about identifying vulnerabilities, applying secure coding practices, testing your solutions and how this knowledge will help you in future software development.</span></p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-heading">
+        <h2>Skills & Tech Stack</h2>
+        <p>Technologies and concepts used during the coursework</p>
+      </div>
+      <div class="card">
+        <div class="skills">
+          <span class="skill">Secure Programming</span>
+          <span class="skill"> <span class="placeholder">Add language / framework</span> </span>
+          <span class="skill"><span class="placeholder">Add database / tools</span></span>
+          <span class="skill"><span class="placeholder">Add security concepts</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="section-heading">
+        <h2>Resources & Acknowledgements</h2>
+        <p>References, APIs, libraries and tools</p>
+      </div>
+      <div class="card">
+        <ul>
+          <li><span class="placeholder">Add APIs, libraries, frameworks and documentation used.</span></li>
+          <li><span class="placeholder">Add learning resources or references.</span></li>
+          <li>AI assistance: AI tools were used to support learning, brainstorming and/or drafting. <span class="placeholder">Edit this statement to accurately describe how you used AI.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Nur Faqihah Binti Muhamad Faisal</strong> · A212466</p>
+      <p>TTTN3133 Secure Programming · 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
